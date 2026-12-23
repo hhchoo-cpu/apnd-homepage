@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { company, nav, partners } from "@/lib/site";
 
 export function ReviewBar() {
@@ -9,12 +11,38 @@ export function ReviewBar() {
   );
 }
 
-export function Logo() {
+// 원래 파란 APND 로고의 모양은 그대로 두고 색만 바꾼 파일(빨강 #D7141A / 흰색).
+// 원본은 public/images/original/ 에 보관.
+export function Logo({ white = false }: { white?: boolean }) {
   return (
-    <span className="logo">
-      <span className="logo-mark" aria-hidden="true" />
-      <span className="text">{company.shortName}</span>
-    </span>
+    <Image
+      src={white ? "/images/apnd-logo-white.png" : "/images/apnd-logo-red.png"}
+      alt={company.shortName}
+      width={263}
+      height={66}
+      className="logo-img"
+      priority={!white}
+    />
+  );
+}
+
+/**
+ * 문자열 배열을 원문 줄바꿈 위치대로 이어 붙인다.
+ * - always: 항상 줄바꿈 (짧은 제목)
+ * - wide:   넓은 화면(901px 이상)에서만 줄바꿈, 좁은 화면은 자연스럽게 줄바꿈 (기본값)
+ * - never:  줄바꿈 없이 띄어쓰기로 이음 (좁은 카드 안 설명)
+ * 줄 사이에 공백을 넣어 두므로, 줄바꿈이 숨겨져도 낱말이 붙지 않는다.
+ */
+export function Lines({ lines, breakOn = "wide" }: { lines: readonly string[]; breakOn?: "always" | "wide" | "never" }) {
+  return (
+    <>
+      {lines.map((l, i) => (
+        <Fragment key={i}>
+          {i > 0 && (breakOn === "never" ? " " : <>{" "}<br className={breakOn === "wide" ? "br-wide" : undefined} /></>)}
+          {l}
+        </Fragment>
+      ))}
+    </>
   );
 }
 
@@ -22,7 +50,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap">
-        <Link href="/" aria-label={`${company.shortName} 홈`}>
+        <Link href="/" aria-label={`${company.shortName} 홈`} className="logo">
           <Logo />
         </Link>
         <nav className="gnb" aria-label="주 메뉴">
@@ -45,10 +73,16 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <Logo />
+        <span className="logo">
+          <Logo white />
+        </span>
         <div className="iso">
-          <i>ISO</i>
-          {company.iso}
+          <Image src="/images/iso-27001.png" alt="ISO/IEC 27001 Certification" width={469} height={322} className="iso-img" />
+          <span>
+            <b>{company.isoTitle}</b>
+            <br />
+            {company.isoDesc}
+          </span>
         </div>
         <div className="f-info">
           <span><b>{company.name}</b></span>
@@ -71,13 +105,18 @@ export function Note({ children }: { children: React.ReactNode }) {
 
 export function LogoRow({ dark = false }: { dark?: boolean }) {
   return (
-    <div className={dark ? "logo-row on-dark" : "logo-row"}>
+    <ul className={dark ? "logo-row on-dark" : "logo-row"}>
       {partners.map((p) => (
-        <div key={p} className="logo-ph">
-          {p}
-        </div>
+        <li key={p.file} className="logo-cell">
+          <Image
+            src={`/images/partners/${p.file}-logo${dark ? "-white" : ""}.png`}
+            alt={p.name}
+            width={dark ? 492 : p.w}
+            height={dark ? 184 : p.h}
+          />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

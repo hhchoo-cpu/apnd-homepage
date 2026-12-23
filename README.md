@@ -25,12 +25,17 @@ npm install
 npm run dev     # http://localhost:3000
 npm run build
 npm run lint
+node scripts/test-contact-rules.ts   # 문의 폼 입력 규칙 검사
 ```
+
+## 문구와 이미지
+
+- 문구: `lib/copy.ts`. apnd.xyz PC 화면 HTML에서 직접 옮겼다. 원문과 다른 곳은 파일 맨 위 주석에 적었다.
+- 회사 로고: 원본 파란 APND 로고의 색만 바꿨다(`public/images/apnd-logo-red.png`, `-white.png`). 원본은 `public/images/original/`.
+- 파트너사 로고, ISO 인증 마크, 본디즈 로고: apnd.xyz 원본 파일 그대로(색 변경 없음).
+- 큐브, 앱 화면 그림(`*.svg`): 새로 그린 예시 그림. 금액·수익률 같은 숫자는 넣지 않았다.
 
 ## 남은 일
 
-- 파란 큐브 이미지를 빨강 톤으로 다시 제작
-- 파트너 로고, 본디즈 앱 스크린샷을 실제 이미지로 교체
-- 본디즈 소개 문단, 기능 설명 3개, 개인정보처리방침 원문 옮기기
-- 뉴스 빈 상태 문구 결정
-- 로고 빨강 버전 필요 여부 결정
+- 문의 폼 이메일 발송(Resend) 연결 — 내부 테스트 전용, 동의 문구는 준법감시 검토 필요
+- apnd.xyz 도메인 연결 — 개발자와 상의 후 결정(DNS 변경 필요)

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="토큰증권 청약 화면 예시 그림">
+  <rect width="400" height="300" fill="#FDF2F2"/>
+  <circle cx="340" cy="40" r="90" fill="#D7141A" fill-opacity=".06"/>
+
+  <!-- 상품 카드 -->
+  <rect x="60" y="40" width="280" height="220" rx="20" fill="#fff" stroke="#F5C9CB"/>
+  <rect x="84" y="64" width="54" height="22" rx="11" fill="#FDECEC"/>
+  <text x="111" y="79" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="11" font-weight="700" fill="#D7141A">청약중</text>
+  <rect x="84" y="100" width="180" height="14" rx="7" fill="#111827"/>
+  <rect x="84" y="122" width="120" height="10" rx="5" fill="#9CA3AF"/>
+
+  <!-- 진행 막대 (값 없음) -->
+  <rect x="84" y="152" width="232" height="10" rx="5" fill="#F3F4F6"/>
+  <rect x="84" y="152" width="150" height="10" rx="5" fill="#D7141A"/>
+  <rect x="84" y="172" width="60" height="8" rx="4" fill="#E5E7EB"/>
+  <rect x="256" y="172" width="60" height="8" rx="4" fill="#E5E7EB"/>
+
+  <!-- 버튼 -->
+  <rect x="84" y="204" width="232" height="36" rx="10" fill="#D7141A"/>
+  <text x="200" y="227" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#fff">청약하기</text>
+</svg>

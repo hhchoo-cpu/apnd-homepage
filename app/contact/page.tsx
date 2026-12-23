@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Note } from "@/components/site-chrome";
+import { Lines, Note } from "@/components/site-chrome";
+import { contactPage } from "@/lib/copy";
 import { company } from "@/lib/site";
 
 export const metadata: Metadata = { title: "문의하기" };
@@ -18,14 +19,16 @@ export default function ContactPage() {
       <div className="wrap">
         <div className="sec-head">
           <span className="eyebrow">Contact</span>
-          <h1>문의하기</h1>
-          <p>에이판다에 대해 궁금하신 내용을 남겨주시면 확인 후 연락드리겠습니다.</p>
+          <h1>{contactPage.title}</h1>
+          <p>
+            <Lines lines={contactPage.desc} />
+          </p>
         </div>
 
         <div className="contact-grid">
           <div className="card">
             <p style={{ marginBottom: 18 }}>
-              <Note>검토용 화면입니다. 이 양식으로는 문의가 접수되지 않습니다.</Note>
+              <Note>문의 접수(이메일 발송) 기능을 준비 중입니다. 지금은 접수되지 않습니다.</Note>
             </p>
             <form className="form">
               {fields.map((f) => (
@@ -47,7 +50,6 @@ export default function ContactPage() {
               <label className="check">
                 <input type="checkbox" disabled /> 개인정보 수집 및 이용 동의
               </label>
-              <Note>개인정보처리방침 전문(2024. 1. 1. 부터 적용)은 현재 사이트 원문을 그대로 옮겨야 합니다.</Note>
               <div>
                 <button type="button" className="btn btn-primary" disabled>
                   작성하기

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" role="img" aria-label="본디즈 앱 화면 예시 그림">
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0565B"/>
+      <stop offset="1" stop-color="#C40F15"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="14" y="14" width="272" height="592" rx="34"/></clipPath>
+  </defs>
+
+  <!-- 본체 -->
+  <rect x="0" y="0" width="300" height="620" rx="46" fill="#0F1115"/>
+  <rect x="14" y="14" width="272" height="592" rx="34" fill="#F7F7F8"/>
+
+  <g clip-path="url(#screen)">
+    <!-- 상태바 / 노치 -->
+    <rect x="110" y="22" width="80" height="22" rx="11" fill="#0F1115"/>
+
+    <!-- 상단 앱바 -->
+    <text x="34" y="86" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="24" font-weight="800" fill="#E8452C">bondiz</text>
+    <circle cx="254" cy="78" r="12" fill="#E5E7EB"/>
+
+    <!-- 대표 카드 -->
+    <rect x="30" y="108" width="240" height="132" rx="18" fill="url(#hero)"/>
+    <rect x="48" y="128" width="70" height="10" rx="5" fill="#fff" fill-opacity=".6"/>
+    <rect x="48" y="150" width="150" height="16" rx="8" fill="#fff"/>
+    <rect x="48" y="174" width="110" height="16" rx="8" fill="#fff" fill-opacity=".9"/>
+    <rect x="48" y="206" width="84" height="22" rx="11" fill="#fff"/>
+    <rect x="62" y="213" width="56" height="8" rx="4" fill="#D7141A"/>
+
+    <!-- 메뉴 아이콘 줄 -->
+    <g>
+      <rect x="30" y="258" width="72" height="72" rx="16" fill="#fff"/>
+      <rect x="114" y="258" width="72" height="72" rx="16" fill="#fff"/>
+      <rect x="198" y="258" width="72" height="72" rx="16" fill="#fff"/>
+      <circle cx="66" cy="285" r="13" fill="#FDECEC"/>
+      <path d="M59 285 l5 5 9-10" fill="none" stroke="#D7141A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="150" cy="285" r="13" fill="#FDECEC"/>
+      <path d="M143 289 l5-6 4 3 6-7" fill="none" stroke="#D7141A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="234" cy="285" r="13" fill="#FDECEC"/>
+      <path d="M234 285 L234 272 A13 13 0 0 1 246 289 Z" fill="#D7141A"/>
+      <text x="66" y="318" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="11" font-weight="600" fill="#4B5563">청약</text>
+      <text x="150" y="318" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="11" font-weight="600" fill="#4B5563">마켓</text>
+      <text x="234" y="318" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="11" font-weight="600" fill="#4B5563">포트폴리오</text>
+    </g>
+
+    <!-- 목록 -->
+    <rect x="30" y="348" width="240" height="236" rx="18" fill="#fff"/>
+    <rect x="48" y="366" width="90" height="12" rx="6" fill="#111827"/>
+    <g>
+      <rect x="48" y="396" width="40" height="40" rx="10" fill="#FDECEC"/>
+      <rect x="100" y="400" width="110" height="10" rx="5" fill="#9CA3AF"/>
+      <rect x="100" y="418" width="70" height="10" rx="5" fill="#E5E7EB"/>
+      <rect x="48" y="452" width="40" height="40" rx="10" fill="#FDECEC"/>
+      <rect x="100" y="456" width="120" height="10" rx="5" fill="#9CA3AF"/>
+      <rect x="100" y="474" width="60" height="10" rx="5" fill="#E5E7EB"/>
+      <rect x="48" y="508" width="40" height="40" rx="10" fill="#FDECEC"/>
+      <rect x="100" y="512" width="100" height="10" rx="5" fill="#9CA3AF"/>
+      <rect x="100" y="530" width="80" height="10" rx="5" fill="#E5E7EB"/>
+    </g>
+  </g>
+</svg>

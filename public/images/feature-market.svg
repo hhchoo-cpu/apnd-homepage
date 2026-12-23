@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="토큰증권 마켓 화면 예시 그림">
+  <rect width="400" height="300" fill="#FDF2F2"/>
+  <circle cx="60" cy="270" r="90" fill="#D7141A" fill-opacity=".06"/>
+
+  <rect x="60" y="40" width="280" height="220" rx="20" fill="#fff" stroke="#F5C9CB"/>
+  <rect x="84" y="62" width="120" height="14" rx="7" fill="#111827"/>
+
+  <!-- 추세선 (축·값 없음) -->
+  <path d="M84 150 L120 132 L150 140 L184 112 L214 120 L248 96 L280 104 L316 84" fill="none" stroke="#D7141A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 150 L120 132 L150 140 L184 112 L214 120 L248 96 L280 104 L316 84 L316 168 L84 168 Z" fill="#D7141A" fill-opacity=".08"/>
+  <line x1="84" y1="168" x2="316" y2="168" stroke="#E5E7EB"/>
+
+  <!-- 매수(빨강) / 매도(파랑): 한국 시장 관례 -->
+  <rect x="84" y="200" width="110" height="38" rx="10" fill="#D7141A"/>
+  <text x="139" y="224" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#fff">매수</text>
+  <rect x="206" y="200" width="110" height="38" rx="10" fill="#1D4ED8"/>
+  <text x="261" y="224" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="14" font-weight="700" fill="#fff">매도</text>
+</svg>
