@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow, Lines, LogoRow, Note } from "@/components/site-chrome";
 import { closing, hero, logoStrip, news, partnersSection, service, vision } from "@/lib/copy";
+import { NewsList } from "@/components/news-list";
 import { bondizUrl } from "@/lib/site";
 
 const icons = [
@@ -131,7 +132,7 @@ export default function Home() {
             <span className="eyebrow">{news.label}</span>
             <h2>{news.title}</h2>
           </div>
-          <div className="empty">{news.empty}</div>
+          <NewsList />
         </div>
       </section>
 
