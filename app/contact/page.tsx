@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { Lines, Note } from "@/components/site-chrome";
+import { ContactForm } from "@/components/contact-form";
+import { Lines } from "@/components/site-chrome";
 import { contactPage } from "@/lib/copy";
 import { company } from "@/lib/site";
 
 export const metadata: Metadata = { title: "문의하기" };
 
-// 검토용 배포에서는 문의를 접수하지 않는다(받을 서버가 없음, 개인정보 보호).
-// 입력칸은 모두 비활성 상태로 화면만 보여 준다.
-const fields = [
-  { id: "name", label: "성함", type: "text" },
-  { id: "phone", label: "연락처", type: "tel" },
-  { id: "email", label: "이메일", type: "email" },
-] as const;
+// Resend 공식 시험용 수신 주소(받기만 하고 버림)
+const TEST_SINK = "delivered@resend.dev";
 
 export default function ContactPage() {
+  const toSink = (process.env.CONTACT_TO ?? "").trim().toLowerCase() === TEST_SINK;
   return (
     <section className="block page-top gray">
       <div className="wrap">
@@ -27,35 +24,16 @@ export default function ContactPage() {
 
         <div className="contact-grid">
           <div className="card">
-            <p style={{ marginBottom: 18 }}>
-              <Note>문의 접수(이메일 발송) 기능을 준비 중입니다. 지금은 접수되지 않습니다.</Note>
+            <p className="test-only" role="note">
+              <b>내부 테스트 전용</b> · 검토용 사이트입니다. 실제 개인정보를 입력하지 마세요. 테스트에는 가상의 이름·번호를 써 주세요.
+              {toSink && (
+                <>
+                  <br />
+                  지금은 문의가 Resend 시험용 주소로 보내지며 <b>담당자에게 전달되지 않습니다.</b>
+                </>
+              )}
             </p>
-            <form className="form">
-              {fields.map((f) => (
-                <div key={f.id} className="field">
-                  <label htmlFor={f.id}>
-                    {f.label}
-                    <span className="req" aria-hidden="true">•</span>
-                  </label>
-                  <input id={f.id} type={f.type} disabled />
-                </div>
-              ))}
-              <div className="field">
-                <label htmlFor="message">
-                  문의내용
-                  <span className="req" aria-hidden="true">•</span>
-                </label>
-                <textarea id="message" disabled />
-              </div>
-              <label className="check">
-                <input type="checkbox" disabled /> 개인정보 수집 및 이용 동의
-              </label>
-              <div>
-                <button type="button" className="btn btn-primary" disabled>
-                  작성하기
-                </button>
-              </div>
-            </form>
+            <ContactForm />
           </div>
 
           <div className="card">

@@ -39,7 +39,7 @@ export const contactSchema = z.object({
     .string()
     .transform(multiLine)
     .pipe(z.string().min(1, "문의내용을 입력해주세요.").max(LIMITS.message, `문의내용은 ${LIMITS.message}자 이내로 입력해주세요.`)),
-  consent: z.literal("on", { error: "개인정보 수집 및 이용에 동의해주세요." }),
+  consent: z.literal("on", { error: "개인정보 수집·이용 및 국외 이전에 동의해주세요." }),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

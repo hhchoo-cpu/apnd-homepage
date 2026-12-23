@@ -26,7 +26,23 @@ npm run dev     # http://localhost:3000
 npm run build
 npm run lint
 node scripts/test-contact-rules.ts   # 문의 폼 입력 규칙 검사
+node --conditions=react-server scripts/test-contact-email.ts   # 메일 본문·설정 없음 처리 검사(발송 안 함)
 ```
+
+## 문의 폼 이메일 발송 (Resend)
+
+- Vercel Marketplace의 Resend 연동(`resend-email-cyclamen-ridge`). 리전: 도쿄(ap-northeast-1). 등록 도메인: `mail.apnd.xyz`(DNS 미인증).
+- 흐름: `components/contact-form.tsx` → Server Action `app/contact/actions.ts` → `lib/send-contact.ts`. 입력 규칙은 `lib/contact-rules.ts`이며 서버가 다시 검사한다.
+- 메일은 일반 텍스트로 보낸다(HTML 해석 없음). 답장 주소는 문의자 이메일. 서버 로그에는 개인정보를 남기지 않는다.
+- 동의 문구는 `lib/consent.ts`의 **초안**이며 준법감시 검토가 필요하다. 문구를 바꾸면 `CONSENT_VERSION`도 바꾼다.
+
+| 환경변수 | 내용 |
+|---|---|
+| `RESEND_API_KEY` | Resend 연동이 자동으로 넣음 |
+| `CONTACT_TO` | 받는 주소. 현재 Production은 Resend 시험용 `delivered@resend.dev`(담당자에게 안 감, 화면에 표시됨) |
+| `CONTACT_FROM` | 보내는 주소(선택). 기본값 `onboarding@resend.dev`. 도메인 인증 후 `noreply@mail.apnd.xyz` 등으로 변경 |
+
+도메인 인증 전에는 Resend 계정 소유자 이메일에만 보낼 수 있다. 실제 담당자 주소로 받으려면 `mail.apnd.xyz` DNS 인증(개발자) 후 `CONTACT_TO`·`CONTACT_FROM`을 바꾼다.
 
 ## 문구와 이미지
 
@@ -37,5 +53,8 @@ node scripts/test-contact-rules.ts   # 문의 폼 입력 규칙 검사
 
 ## 남은 일
 
-- 문의 폼 이메일 발송(Resend) 연결 — 내부 테스트 전용, 동의 문구는 준법감시 검토 필요
+- 문의 수신 주소 결정 — 지금은 시험용 주소로만 감
+- 동의 문구 준법감시 검토(보유 기간, 수탁자 법인 정보 확정), 개인정보처리방침에 Resend 위탁·국외 이전 반영
+- `mail.apnd.xyz` 발송 도메인 DNS 인증 — 개발자와 상의
+- 폼 남용 방지 강화(요청 횟수 제한, 봇 차단) — 실제 공개 전
 - apnd.xyz 도메인 연결 — 개발자와 상의 후 결정(DNS 변경 필요)
